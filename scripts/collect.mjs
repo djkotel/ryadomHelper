@@ -15,17 +15,17 @@ try {
       const [ingredient,url] = pending.shift();
       const page = await context.newPage();
       try {
-        if (store === 'ВкусВилл') {
-          const response = await context.request.get(url,{timeout:15000});
-          if (!response.ok()) throw Error('HTTP '+response.status());
-          const offer = vkusvillOffer(await response.text(),url);
-          if (offer) result[store][ingredient]={...offer,url,checkedAt:new Date().toISOString()};
-          continue;
-        }
         const response = await page.goto(url, {waitUntil:'domcontentloaded',timeout:20000});
         if (!response?.ok()) throw Error('HTTP '+response?.status());
         const id = address => new URL(address).pathname.match(/(\d+)\/?$/)?.[1]?.replace(/^0+/,'');
         const correctPage = () => new URL(page.url()).hostname === new URL(url).hostname && id(url) && id(page.url()) === id(url);
+        if (store === 'ВкусВилл' && correctPage()) {
+          const offer = vkusvillOffer(await page.content(),url);
+          if (offer) {
+            result[store][ingredient]={...offer,url,checkedAt:new Date().toISOString()};
+            continue;
+          }
+        }
         const heading = page.locator('h1:visible').first();
         await heading.waitFor({timeout:8000});
         for (let attempt=0; attempt<4; attempt++) {
