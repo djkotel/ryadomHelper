@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: github-pages
     steps:
@@ -26,6 +26,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/collect.mjs
       - run: mkdir public && cp index.html food.js shop.js app.js prices.json .nojekyll public/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prices
+          path: prices.json
+          retention-days: 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
