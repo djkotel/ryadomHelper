@@ -16,7 +16,7 @@ async function rpc(method,params,notify=false){
 async function vvConnect(){vvSession='';const result=await rpc('initialize',{protocolVersion:vvVersion,capabilities:{},clientInfo:{name:'family-planner',version:'1.0'}});vvVersion=result.protocolVersion;await rpc('notifications/initialized',{},true)}
 async function vvTool(name,args){const r=await rpc('tools/call',{name,arguments:args});if(r.structuredContent)return r.structuredContent;const t=r.content?.find(x=>x.type==='text')?.text||'';try{return JSON.parse(t)}catch{return t}}
 function vvItems(data){if(typeof data==='string'){try{return vvItems(JSON.parse(data))}catch{return []}}if(Array.isArray(data))return data;if(!data||typeof data!=='object')return [];return vvItems(data.items??data.products??data.data??[])}
-function vvProduct(x){const price=Number(x.price?.current??x.price);return {id:Number(x.id??x.xml_id),name:x.name??x.title,price,old:Number(x.price?.old??x.old_price??0),unit:String(x.unit??x.measure??''),weight:typeof x.weight==='string'?x.weight:''}}
+function vvProduct(x){const price=Number(x.price?.current??x.price);return {id:Number(x.xml_id??x.id),name:x.name??x.title,price,old:Number(x.price?.old??x.old_price??0),unit:String(x.unit??x.measure??''),weight:typeof x.weight==='string'?x.weight:''}}
 function vvLink(x){if(typeof x==='string'){const links=x.match(/https:\/\/[^\s"<>]+/g)||[];for(const raw of links){try{const u=new URL(raw.replace(/[)\].,]+$/,''));if(u.hostname==='vkusvill.ru'||u.hostname.endsWith('.vkusvill.ru'))return u.href}catch{}}}else if(x&&typeof x==='object'){for(const v of Object.values(x)){const u=vvLink(v);if(u)return u}}return ''}
 
 const shopHosts={'Лента':'lenta.com','Перекрёсток':'www.perekrestok.ru','ВкусВилл':'vkusvill.ru'};

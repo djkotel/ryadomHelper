@@ -16,13 +16,45 @@ const recipes=[
  ['Овощная сковорода с яйцом',15,{veg:180,egg:100,cheese:20,bread:60,oil:4},'Прогрейте овощи на масле до мягкости. Добавьте взбитые яйца и сыр, готовьте под крышкой до схватывания яиц. Подайте с хлебом.'],
  ['Куриный суп с рисом',30,{chick:130,rice:45,carrot:80,pot:80},'Положите мелко нарезанное филе в воду, доведите до кипения. Добавьте рис и нарезанные овощи. Варите до готовности курицы и риса.'],
  ['Макароны с чечевицей',25,{pasta:65,lentil:45,tom:110,oil:5},'Отварите чечевицу и макароны. Потушите помидоры с маслом, добавьте чечевицу, разомните и смешайте с пастой.']];
+const breakfastIds=new Set([0,1,2,3,4]);
+breakfastIds.add(recipes.push(['Гречка с бананом',20,{buck:65,banana:90},'Сварите гречку на воде по инструкции на пачке. Разомните банан и смешайте с тёплой кашей.'])-1);
+breakfastIds.add(recipes.push(['Рисовая каша с яблоком',25,{rice:60,apple:100},'Сварите рис на воде. Натрите яблоко и добавьте в кашу в конце варки.'])-1);
 function stats(id){return Object.entries(recipes[id][2]).reduce((a,[k,g])=>a.map((v,i)=>v+foods[k][i+1]*g/100),[0,0,0])}
+const allergenGroups={
+ dairy:['Молочный белок',['milk','curd','cheese']],
+ egg:['Яйца',['egg','pasta']],
+ fish:['Рыба',['tuna','fish']],
+ wheat:['Пшеница и глютен',['bread','pasta','cous','oats']],
+ legumes:['Бобовые',['bean','lentil','veg']]
+};
 function mealPlan(s){
- const terms=s.want.toLowerCase().split(/[,;\s]+/).filter(t=>t.length>=3).map(t=>t.slice(0,Math.min(5,t.length)));
- const plan=[],used=recipes.map(()=>0),groups=Array.from({length:21},(_,i)=>recipes.map((r,j)=>j).filter(j=>(i%3===0)===(j<5)&&recipes[j][1]<=s.time));
- groups.forEach((g,i)=>{
- const score=j=>{const words=(recipes[j][0]+' '+Object.keys(recipes[j][2]).map(k=>foods[k][0]).join(' ')).toLowerCase();return used[j]*4+(plan.slice(-3).includes(j)?5:0)-terms.filter(t=>words.includes(t)).length*5+((j*7+i*3)%11)/10};
- const j=g.slice().sort((a,b)=>score(a)-score(b))[0];plan.push(j);used[j]++});
- return plan
+ const blocked=new Set([...s.dislikes,...s.allergyFoods,...s.allergies.flatMap(k=>allergenGroups[k][1])]);
+ if(s.allergyFoods.includes('milk'))for(const k of allergenGroups.dairy[1])blocked.add(k);
+ if(s.allergyFoods.includes('egg'))for(const k of allergenGroups.egg[1])blocked.add(k);
+ const stock={...s.pantry},plan=[],uses=recipes.map(()=>0);
+ const terms=s.want.toLowerCase().split(/[,;\s]+/).filter(t=>t.length>=3).map(t=>t.slice(0,5));
+ for(let slot=0;slot<21;slot++){
+  let best=null,high=-Infinity;
+  recipes.forEach(([name,time,ingredients],id)=>{
+   const keys=Object.keys(ingredients);
+   if((slot%3===0)!==breakfastIds.has(id)||time>s.time||keys.some(k=>blocked.has(k)))return;
+   const coverage=keys.reduce((sum,k)=>sum+Math.min(1,(stock[k]||0)/(ingredients[k]*s.people)),0)/keys.length;
+   const description=(name+' '+keys.map(k=>foods[k][0]).join(' ')).toLowerCase();
+   const score=10*coverage+2*terms.filter(t=>description.includes(t)).length-uses[id]*2-(plan.slice(-3).includes(id)?2:0);
+   if(score>high){high=score;best=id}
+  });
+  plan.push(best);
+  if(best===null)continue;
+  uses[best]++;
+  for(const [k,g] of Object.entries(recipes[best][2]))stock[k]=Math.max(0,(stock[k]||0)-g*s.people);
+ }
+ return plan;
 }
-function quantities(s){const out={};for(const j of s.plan)for(const [k,g] of Object.entries(recipes[j][2]))out[k]=(out[k]||0)+g*s.people;return out}
+function quantities(s){
+ const out={};
+ for(const id of s.plan)if(id!==null)for(const [k,g] of Object.entries(recipes[id][2]))out[k]=(out[k]||0)+g*s.people;
+ return out;
+}
+function missing(s){
+ return Object.entries(quantities(s)).map(([k,g])=>[k,Math.max(0,g-(s.pantry[k]||0))]).filter(([,g])=>g>0);
+}
