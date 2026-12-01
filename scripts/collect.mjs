@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import {readFile, writeFile, rename} from 'node:fs/promises';
+import {vkusvillOffer} from './vkusvill.mjs';
 import {readOffer} from './parse.mjs';
 const catalog = JSON.parse(await readFile(new URL('../products.json', import.meta.url)));
 const browser = await chromium.launch();
@@ -8,9 +9,19 @@ try {
   await Promise.all(Object.entries(catalog).map(async ([store, products]) => {
     const context = await browser.newContext({locale:'ru-RU'});
     result[store] = {};
-    for (const [ingredient, url] of Object.entries(products)) {
+    const pending = Object.entries(products);
+    async function worker() {
+    while (pending.length) {
+      const [ingredient,url] = pending.shift();
       const page = await context.newPage();
       try {
+        if (store === 'ВкусВилл') {
+          const response = await context.request.get(url,{timeout:15000});
+          if (!response.ok()) throw Error('HTTP '+response.status());
+          const offer = vkusvillOffer(await response.text(),url);
+          if (offer) result[store][ingredient]={...offer,url,checkedAt:new Date().toISOString()};
+          continue;
+        }
         const response = await page.goto(url, {waitUntil:'domcontentloaded',timeout:20000});
         if (!response?.ok()) throw Error('HTTP '+response?.status());
         const id = address => new URL(address).pathname.match(/(\d+)\/?$/)?.[1]?.replace(/^0+/,'');
@@ -35,8 +46,21 @@ try {
       } catch (error) { console.warn(store,ingredient,error.message.split('\n')[0]); }
       finally { await page.close(); }
     }
+    }
+    await Promise.all([worker(),worker()]);
     await context.close();
     console.log(store,Object.keys(result[store]).length,'/',Object.keys(products).length);
   }));
 } finally { await browser.close(); }
+// Keep a verified catalog quote through a temporary outage only during its freshness window.
+let previous={};
+try { previous=JSON.parse(await readFile('prices.json','utf8')); }
+catch (error) { if (error.code!=='ENOENT') throw error; }
+for (const [store,products] of Object.entries(catalog)) {
+  for (const [key,url] of Object.entries(products)) {
+    const row=previous[store]?.[key];
+    const age=Date.now()-Date.parse(row?.checkedAt);
+    if (!result[store][key] && row?.url===url && age>=0 && age<7200000) result[store][key]=row;
+  }
+}
 await writeFile('prices.json.tmp',JSON.stringify(result)); await rename('prices.json.tmp','prices.json');

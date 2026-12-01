@@ -1,0 +1,182 @@
+{
+  "Лента": {},
+  "Перекрёсток": {},
+  "ВкусВилл": {
+    "curd": {
+      "name": "Творог 5%, 400 г",
+      "price": 205,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/tvorog-5-185/",
+      "checkedAt": "2026-12-01T10:25:25.778410+00:00"
+    },
+    "banana": {
+      "name": "Бананы, вес",
+      "price": 168,
+      "unit": "кг",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/banany-svezhie-127831/",
+      "checkedAt": "2026-12-01T10:25:20.985948+00:00"
+    },
+    "apple": {
+      "name": "Яблоко Гала",
+      "price": 180,
+      "unit": "кг",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/yabloko-gala-15846/",
+      "checkedAt": "2026-12-01T10:25:20.576969+00:00"
+    },
+    "oats": {
+      "name": "Хлопья овсяные, 400 г",
+      "price": 65,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/khlopya-ovsyanye-64315/",
+      "checkedAt": "2026-12-01T10:25:20.636991+00:00"
+    },
+    "milk": {
+      "name": "Молоко 3,2% с крышкой,1 л",
+      "price": 115,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/moloko-3-49759/",
+      "checkedAt": "2026-12-01T10:25:25.361267+00:00"
+    },
+    "tom": {
+      "name": "Томаты черри красные на ветке, 250 г",
+      "price": 235,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/tomaty-cherri-krasnye-na-vetke-24372/",
+      "checkedAt": "2026-12-01T10:25:20.744528+00:00"
+    },
+    "cheese": {
+      "name": "Сыр \"Российский\"",
+      "price": 1018,
+      "unit": "кг",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/syr-rossiyskiy-336/",
+      "checkedAt": "2026-12-01T10:25:19.961126+00:00"
+    },
+    "bread": {
+      "name": "Хлеб цельнозерновой с отрубями",
+      "price": 300,
+      "unit": "кг",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/khleb-tselnozernovoy-s-otrubyami-58728/",
+      "checkedAt": "2026-12-01T10:25:25.430661+00:00"
+    },
+    "rice": {
+      "name": "Рис длиннозерный шлифованный пропаренный",
+      "price": 94,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/ris-dlinnozernyy-shlifovannyy-proparennyy-65824/",
+      "checkedAt": "2026-12-01T10:25:20.267676+00:00"
+    },
+    "egg": {
+      "name": "Яйцо куриное С1",
+      "price": 132,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/yaytso-kurinoe-s1-15544/",
+      "checkedAt": "2026-12-01T10:25:26.249228+00:00"
+    },
+    "lentil": {
+      "name": "Чечевица красная, 450 г",
+      "price": 140,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/chechevitsa-krasnaya-36616/",
+      "checkedAt": "2026-12-01T10:25:26.364956+00:00"
+    },
+    "oil": {
+      "name": "Масло подсолнечное рафинированное",
+      "price": 165,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/maslo-podsolnechnoe-rafinirovannoe-37147/",
+      "checkedAt": "2026-12-01T10:25:25.865558+00:00"
+    },
+    "buck": {
+      "name": "Крупа гречневая ядрица, 900 г",
+      "price": 93,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/krupa-grechnevaya-yadritsa-17699/",
+      "checkedAt": "2026-12-01T10:25:25.636530+00:00"
+    },
+    "carrot": {
+      "name": "Морковь",
+      "price": 62,
+      "unit": "кг",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/morkov-606/",
+      "checkedAt": "2026-12-01T10:25:25.276691+00:00"
+    },
+    "chick": {
+      "name": "Филе куриной грудки, нарезка",
+      "price": 343,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/file-kurinoy-grudki-116927/",
+      "checkedAt": "2026-12-01T10:25:25.062471+00:00"
+    },
+    "bean": {
+      "name": "Фасоль белая натуральная (без доб. сахара)",
+      "price": 120,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/fasol-belaya-naturalnaya-bez-dob-sakhara-31089/",
+      "checkedAt": "2026-12-01T10:25:30.636881+00:00"
+    },
+    "cous": {
+      "name": "Кускус",
+      "price": 134,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/kuskus-19749/",
+      "checkedAt": "2026-12-01T10:25:30.576799+00:00"
+    },
+    "pasta": {
+      "name": "Макароны \"Спагетти\"",
+      "price": 90,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/makarony-spagetti-781/",
+      "checkedAt": "2026-12-01T10:25:31.217221+00:00"
+    },
+    "veg": {
+      "name": "Смесь овощная \"Мексиканская\", с/м",
+      "price": 160,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/smes-ovoshchnaya-meksikanskaya-16089/",
+      "checkedAt": "2026-12-01T10:27:06.196420+00:00"
+    },
+    "tuna": {
+      "name": "Тунец (полосатый) Вкусные консервы кусочки нат. пауч, 100 г",
+      "price": 188,
+      "unit": "шт",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/tunets-polosatyy-vkusnye-konservy-kusochki-nat-pauch-123833/",
+      "checkedAt": "2026-12-01T10:25:31.384852+00:00"
+    },
+    "fish": {
+      "name": "Минтай филе без кожи зам.",
+      "price": 797,
+      "unit": "кг",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/mintay-file-bez-kozhi-zam-14813/",
+      "checkedAt": "2026-12-01T10:25:31.160608+00:00"
+    },
+    "pot": {
+      "name": "Картофель",
+      "price": 54,
+      "unit": "кг",
+      "condition": "",
+      "url": "https://vkusvill.ru/goods/kartofel-1713/",
+      "checkedAt": "2026-12-01T10:25:31.073506+00:00"
+    }
+  }
+}
