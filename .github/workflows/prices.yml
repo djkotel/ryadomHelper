@@ -25,7 +25,7 @@ jobs:
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node scripts/collect.mjs
-      - run: mkdir public && cp index.html food.js shop.js app.js prices.json .nojekyll public/
+      - run: mkdir public && cp index.html food.js feeding.js shop.js app.js prices.json .nojekyll public/
       - uses: actions/upload-artifact@v4
         with:
           name: prices
